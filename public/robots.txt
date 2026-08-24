@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /$
+Allow: /claim-check
+Allow: /guide
+Allow: /fees
+Allow: /privacy
+Allow: /terms
+
+# Claim surfaces carry personal data and must never be indexed.
+Disallow: /connect-uan
+Disallow: /api/

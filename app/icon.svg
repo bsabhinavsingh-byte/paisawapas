@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="PaisaWapas">
+  <rect width="64" height="64" rx="14" fill="#233757"/>
+  <path d="M20 44V20h11c5.5 0 9 3 9 7.8 0 4.9-3.5 7.9-9 7.9h-5V44z" fill="#ffffff"/>
+  <path d="M26 30.6h4.4c2.2 0 3.5-1.1 3.5-2.8 0-1.7-1.3-2.7-3.5-2.7H26z" fill="#233757"/>
+  <circle cx="44" cy="42" r="7" fill="#12a150"/>
+  <path d="M41 42.2l2.1 2.1 4.2-4.4" stroke="#ffffff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

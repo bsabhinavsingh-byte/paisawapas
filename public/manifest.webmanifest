@@ -1,0 +1,21 @@
+{
+  "name": "PaisaWapas — We find it. We finish it.",
+  "short_name": "PaisaWapas",
+  "description": "Recover unclaimed EPF and other money. We complete the claim until it reaches your account.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#233757",
+  "lang": "en-IN",
+  "categories": ["finance", "productivity"],
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
