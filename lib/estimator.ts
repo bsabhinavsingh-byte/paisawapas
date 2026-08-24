@@ -99,7 +99,32 @@ function accumulate(input: EstimatorInput, growth: number, rate: number): Accumu
   return { epf, eps, contributed };
 }
 
-export function estimate(input: EstimatorInput): EstimatorResult {
+// Outer bounds on what a human PF history can be. These are not validation --
+// the UI already strips non-digits -- they are a guarantee that the ENGINE can
+// never return a number no screen can render.
+//
+// Without them, "500 years of service" compounds to ~8.6e+35 and the result
+// prints as a 43-digit rupee figure that pushes the mobile layout to 719px
+// inside a 375px viewport. Clamping here rather than in the component means
+// every caller inherits the protection, including the static build.
+const MAX_MONTHLY_BASIC = 10_000_000; // Rs 1 crore a month
+const MAX_SERVICE_YEARS = 50; // 18 to 68
+const MAX_IDLE_YEARS = 50;
+
+function clampInput(input: EstimatorInput): EstimatorInput {
+  const safe = (n: number, cap: number) =>
+    !Number.isFinite(n) || n < 0 ? 0 : Math.min(n, cap);
+
+  return {
+    lastMonthlyBasic: safe(input.lastMonthlyBasic, MAX_MONTHLY_BASIC),
+    yearsOfService: safe(input.yearsOfService, MAX_SERVICE_YEARS),
+    yearsSinceLeaving: safe(input.yearsSinceLeaving, MAX_IDLE_YEARS)
+  };
+}
+
+export function estimate(rawInput: EstimatorInput): EstimatorResult {
+  const input = clampInput(rawInput);
+
   // Two scenarios, and we deliberately do NOT assume which one lands higher.
   //
   // The assumed salary growth works backwards from the last drawn basic, so a
@@ -153,7 +178,11 @@ export interface FeeQuote {
   youKeep: number;
 }
 
-export function quoteFee(recovered: number): FeeQuote {
+export function quoteFee(rawRecovered: number): FeeQuote {
+  // A negative or non-finite recovery is not a real state, but it must never
+  // produce a negative fee -- "we owe you money" is a worse bug to demo than
+  // a zero.
+  const recovered = Number.isFinite(rawRecovered) ? Math.max(0, rawRecovered) : 0;
   const raw = (recovered * FEE_PERCENT) / 100;
   const fee = Math.min(raw, FEE_CAP_INR);
   const capped = raw > FEE_CAP_INR;

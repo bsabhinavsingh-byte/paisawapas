@@ -526,6 +526,16 @@ export function ConnectUanWizard() {
             {t('connect.otp.sub', maskedTarget)}
           </p>
 
+          {/* The number EPFO sends to is its own record, which is very often an
+              old handset the member no longer holds -- and it is nearly never the
+              number they just typed into our form. Left unexplained this reads as
+              a bug in our app, when it is actually the single most common real
+              reason a member cannot proceed. Say so here, and be clear we cannot
+              fix it for them. */}
+          <div className="mt-3">
+            <Note tone="pending">{t('connect.otp.mismatch')}</Note>
+          </div>
+
           <div className="mt-5">
             <Field
               label={t('connect.otp.field')}
